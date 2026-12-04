@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мектеп көрсеткіштері — Батыс Қазақстан облысы</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/style.css">
+    <link rel="stylesheet" href="./styles/header.css">
+    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="./styles/footer.css">
+    <link rel="shortcut icon" href="./images/icon.webp" type="image/x-icon">
+    <style>
+        .header {
+            background-color: rgba(6, 20, 58, .92);
+        }
+        /* ===== Мобильная адаптация ===== */
+        
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        img,
+        svg {
+            max-width: 100%;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        @media (max-width: 900px) {
+            .footer__top {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+            .footer__nav {
+                flex-wrap: wrap;
+                gap: 12px 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                min-width: 0;
+            }
+            .logo__text {
+                font-size: 15px;
+                line-height: 1.2;
+            }
+            .logo__text small {
+                font-size: 11px;
+                display: block;
+            }
+            /* Выпадающее меню: место задаёт top, transform только для анимации */
+            .header__inner {
+                position: relative;
+            }
+            .header .nav {
+                position: absolute !important;
+                top: 100% !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: rgba(6, 20, 58, .98) !important;
+                max-height: calc(100vh - var(--header-h));
+                overflow-y: auto;
+                transform: translateY(-16px) !important;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: transform .25s ease, opacity .25s ease, visibility .25s;
+            }
+            .header .nav.open {
+                transform: translateY(0) !important;
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            .header .nav a {
+                padding: 16px 20px;
+                font-size: 16px;
+                border-bottom: 1px solid rgba(255, 255, 255, .08);
+            }
+            /* Слайдер */
+            .hero {
+                height: auto;
+                min-height: 0;
+                aspect-ratio: 16 / 10;
+            }
+            .hero .slide,
+            .hero .slide img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                margin-top: 11px;
+            }
+            .arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+            .arrow--prev {
+                left: 8px;
+            }
+            .arrow--next {
+                right: 8px;
+            }
+            .dots {
+                bottom: 10px;
+            }
+            /* Подвал */
+            .footer__inner {
+                padding: 28px 16px;
+            }
+            .footer__top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .footer__nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .footer__bottom {
+                flex-direction: column;
+                gap: 6px;
+                text-align: left;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo__text {
+                font-size: 14px;
+            }
+            .hero {
+                aspect-ratio: 4 / 3;
+            }
+        }
+        
+        .header {
+            background-color: rgba(6, 20, 58, .92);
+        }
+        
+        .kpi {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(24px, 3.4vw, 44px) clamp(16px, 3.6vw, 48px) clamp(32px, 4vw, 56px);
+            background: #fff;
+            padding-top: 120px;
+        }
+        
+        .kpi__inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .kpi__head {
+            text-align: center;
+            margin-bottom: clamp(20px, 2.6vw, 32px);
+        }
+        
+        .kpi__eyebrow {
+            margin: 0 0 6px;
+            font-size: clamp(11px, 1.05vw, 14px);
+            font-weight: 800;
+            letter-spacing: .2em;
+            color: #e8a916;
+        }
+        
+        .kpi__title {
+            margin: 0;
+            font-size: clamp(24px, 3vw, 40px);
+            font-weight: 800;
+            line-height: 1.1;
+            color: #0a3b7a;
+        }
+        
+        .kpi__sub {
+            margin: 10px 0 12px;
+            font-size: clamp(12px, 1.2vw, 16px);
+            font-weight: 700;
+            letter-spacing: .06em;
+            color: #43608f;
+        }
+        
+        .kpi__pill {
+            display: inline-block;
+            padding: 9px 30px;
+            border-radius: 12px;
+            border: 2px solid #f0b030;
+            background: #0a3b7a;
+            color: #fff;
+            font-size: clamp(11px, 1.1vw, 14px);
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+        
+        .kpi__grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(14px, 2.4vw, 34px);
+            align-items: start;
+        }
+        /* ---- карточка ---- */
+        
+        .card {
+            --c: #14c8bd;
+            background: #fff;
+            border-radius: 28px;
+            border: 1px solid #dbe6f7;
+            box-shadow: 0 14px 38px rgba(10, 59, 122, .12);
+            overflow: hidden;
+        }
+        
+        .card__head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: clamp(66px, 7vw, 86px);
+            padding: 0 clamp(14px, 1.8vw, 26px);
+            background: #0a3b7a;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 28px;
+            transition: background .2s;
+        }
+        
+        .card__head:hover,
+        .card__head:focus-visible {
+            background: #072a5a;
+            outline: none;
+        }
+        
+        .card__icon {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: clamp(40px, 4.2vw, 54px);
+            height: clamp(40px, 4.2vw, 54px);
+            border-radius: 50%;
+            background: var(--c);
+        }
+        
+        .card__icon svg {
+            width: 56%;
+            height: 56%;
+        }
+        
+        .card__name {
+            flex: 1;
+            margin: 0;
+            text-align: center;
+            font-size: clamp(13px, 1.35vw, 18px);
+            font-weight: 800;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+        
+        .card__body {
+            padding: clamp(22px, 2.8vw, 38px) clamp(14px, 3.6vw, 48px) clamp(16px, 2vw, 26px);
+        }
+        /* ---- график ---- */
+        
+        .chart {
+            position: relative;
+            --plot-h: clamp(210px, 19vw, 262px);
+        }
+        
+        .chart__plot {
+            position: relative;
+            height: var(--plot-h);
+        }
+        
+        .chart__grid {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        
+        .chart__grid i {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #cfdcf2;
+        }
+        
+        .chart__bars {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 2%;
+        }
+        
+        .bar {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            height: 100%;
+            flex: 1 1 0;
+            max-width: 17%;
+            min-width: 38px;
+            text-decoration: none;
+            outline: none;
+        }
+        /* бледная «тень-колонна» за столбцом */
+        
+        .bar::before {
+            content: "";
+            position: absolute;
+            left: -26%;
+            right: -26%;
+            bottom: 0;
+            top: 8%;
+            background: linear-gradient(180deg, rgba(10, 59, 122, 0) 0%, rgba(10, 59, 122, .06) 100%);
+            pointer-events: none;
+        }
+        
+        .bar__fill {
+            position: relative;
+            width: 100%;
+            height: 0;
+            border-radius: 8px;
+            border: 1px solid #f0b030;
+            background: var(--c);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 8px;
+            color: #fff;
+            font-size: clamp(15px, 1.6vw, 22px);
+            font-weight: 800;
+            transition: height .9s cubic-bezier(.2, .8, .2, 1), transform .2s ease, filter .2s ease, box-shadow .2s ease;
+        }
+        
+        .chart.is-ready .bar__fill {
+            height: var(--h);
+        }
+        
+        .bar:hover .bar__fill,
+        .bar:focus-visible .bar__fill {
+            transform: translateY(-6px);
+            filter: brightness(1.06);
+            box-shadow: 0 10px 22px rgba(10, 59, 122, .28);
+        }
+        
+        .bar:focus-visible .bar__fill {
+            outline: 3px solid #0a3b7a;
+            outline-offset: 3px;
+        }
+        
+        .chart__years {
+            display: flex;
+            justify-content: space-around;
+            padding: 0 2%;
+            margin-top: 14px;
+        }
+        
+        .chart__years a {
+            flex: 1 1 0;
+            max-width: 17%;
+            min-width: 38px;
+            text-align: center;
+            font-size: clamp(11px, 1vw, 13px);
+            font-weight: 800;
+            color: #0a3b7a;
+            text-decoration: none;
+        }
+        
+        .chart__years a:hover {
+            color: #e8a916;
+        }
+        
+        .chart__trend {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            pointer-events: none;
+        }
+        
+        .chart__trend path {
+            fill: none;
+            stroke: var(--c);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 7 9;
+            opacity: 0;
+            transition: opacity .6s ease .8s;
+        }
+        
+        .chart.is-ready .chart__trend path {
+            opacity: .75;
+        }
+        
+        @media (max-width: 760px) {
+            .tl__years {
+                display: none;
+            }
+            .tl__row {
+                grid-template-columns: 1fr;
+            }
+            .row__label {
+                padding: 16px 16px 8px 24px;
+                border-right: 0;
+            }
+            .row__years {
+                display: grid;
+            }
+            .row__plot {
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 980px) {
+            .kpi__grid {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+                margin: 0 auto;
+            }
+            .chart {
+                --plot-h: 260px;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            .node,
+            .bar__fill,
+            .chart__trend path {
+                transition: none;
+            }
+        }
+        /* ===== Футер прижат к низу страницы ===== */
+        
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        body>main {
+            flex: 1 0 auto;
+        }
+        
+        body>.footer {
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+        /* ===== Помощник (чат с готовыми ответами) ===== */
+
+        .bot-fab {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 950;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 2px solid #ffe27a;
+            border-radius: 50%;
+            background: #12358a;
+            color: #ffe27a;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(6, 20, 58, .4);
+            transition: transform .15s, background .15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .bot-fab:hover {
+            transform: scale(1.06);
+            background: #1c4fb5;
+        }
+
+        .bot-fab svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .bot-win {
+            position: fixed;
+            right: 20px;
+            bottom: 90px;
+            z-index: 950;
+            width: 360px;
+            max-width: calc(100vw - 24px);
+            height: 500px;
+            max-height: calc(100vh - 110px);
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid #dbe3f3;
+            box-shadow: 0 16px 40px rgba(6, 20, 58, .35);
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: opacity .2s, transform .2s, visibility .2s;
+        }
+
+        .bot-win.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .bot-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: #12358a;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .bot-head small {
+            display: block;
+            font-weight: 500;
+            font-size: 12px;
+            color: #ffe27a;
+        }
+
+        .bot-close {
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .bot-msgs {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f4f7fd;
+        }
+
+        .bot-m {
+            max-width: 86%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+            word-wrap: break-word;
+        }
+
+        .bot-m--bot {
+            align-self: flex-start;
+            background: #fff;
+            color: #1d2b44;
+            border: 1px solid #dbe3f3;
+            border-bottom-left-radius: 4px;
+        }
+
+        .bot-m--me {
+            align-self: flex-end;
+            background: #12358a;
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 12px;
+            border-top: 1px solid #e6ecf7;
+            background: #fff;
+            max-height: 96px;
+            overflow-y: auto;
+        }
+
+        .bot-chip {
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid #c9d3e0;
+            background: #fff;
+            color: #12358a;
+        }
+
+        .bot-chip:hover {
+            background: #eef3ff;
+            border-color: #12358a;
+        }
+
+        .bot-form {
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            border-top: 1px solid #e6ecf7;
+            background: #fff;
+        }
+
+        .bot-form input {
+            flex: 1;
+            min-width: 0;
+            font: inherit;
+            font-size: 14px;
+            padding: 10px 12px;
+            border: 1px solid #c9d3e0;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .bot-form input:focus {
+            border-color: #12358a;
+        }
+
+        .bot-form button {
+            font: inherit;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 12px;
+            background: #ef8a2b;
+            color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .bot-fab {
+                right: 12px;
+                bottom: 12px;
+                width: 52px;
+                height: 52px;
+            }
+            .bot-win {
+                right: 12px;
+                bottom: 76px;
+                height: 70vh;
+            }
+        }
+        
+        .bot-m {
+            white-space: pre-wrap;
+        }
+        
+        .bot-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bot-lang {
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid #ffe27a;
+            background: transparent;
+            color: #ffe27a;
+        }
+        
+        .bot-lang:hover {
+            background: rgba(255, 226, 122, .15);
+        }
+    </style>
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__inner header__result">
+            <a href="index.html" class="logo">
+                <span class="logo__icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffe27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M12 5V2l3 1.5L12 5"/>
+                    </svg>
+                </span>
+                <span class="logo__text">
+                    БҚО мектептері
+                    <small>Мектептердің даму картасы</small>
+                </span>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="./schools.html">38 жаңа мектеп</a>
+                <a href="./emergency-schools.html">Апатты мектептер</a>
+                <a href="./shifts.html">Үш ауысымды</a>
+                <a href="#result">Талдау</a>
+            </nav>
+
+            <button class="burger" id="burger" aria-label="Мәзір" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+
+    <main>
+        <!-- БЛОК 1 -->
+        <section class="kpi" id="korsetkishter">
+            <div class="kpi__inner">
+                <header class="kpi__head">
+                    <p class="kpi__eyebrow">БАТЫС ҚАЗАҚСТАН ОБЛЫСЫ</p>
+                    <h1 class="kpi__title">МЕКТЕП КӨРСЕТКІШТЕРІ</h1>
+                    <p class="kpi__sub">2023–2026 ЖЫЛДАРЫНЫҢ ДИНАМИКАСЫ</p>
+                    <!-- <span class="kpi__pill">ҮШ БӨЛІМ БОЙЫНША ГРАФИК КЕСТЕ</span> -->
+                </header>
+
+                <div class="kpi__grid" id="kpiGrid"></div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="footer">
+        <div class="footer__inner">
+
+            <div class="footer__top">
+
+                <!-- Логотип -->
+                <a href="/" class="logo footer__logo">
+                    <span class="logo__icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24"
+                         fill="none" stroke="#ffe27a" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6M12 5V2l3 1.5L12 5"/>
+                    </svg>
+                </span>
+
+                    <span class="logo__text">
+                    БҚО мектептері
+                    <small>Мектептердің даму картасы</small>
+                </span>
+                </a>
+
+                <!-- Навигация -->
+                <nav class="footer__nav">
+                    <a href="/">Басты бет</a>
+                    <a href="./schools.html">Мектептер</a>
+                    <a href="./emergency-schools.html">Апатты мектептер</a>
+                    <a href="./shifts.html">Үш ауысымды</a>
+                    <a href="./result.html">Талдау</a>
+                </nav>
+
+            </div>
+
+            <div class="footer__bottom">
+                <p>© 2026 БҚО мектептері. Барлық құқықтар қорғалған.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // ====== ДАННЫЕ И ССЫЛКИ — меняйте только здесь ======
+        var KPI_MAX = 18; // верхняя линия сетки (общая шкала для всех графиков)
+        var KPI_DATA = [{
+            key: 'new',
+            title: ['ЖАҢА САЛЫНҒАН', 'МЕКТЕП'],
+            color: '#14c8bd',
+            icon: 'school',
+            href: './schools.html', // страница со списком, открывается на нужном годе: #year-2024
+            label: 'Жаңа салынған мектептер',
+            years: [
+                [2023, 14],
+                [2024, 8],
+                [2025, 8],
+                [2026, 8]
+            ]
+        }, {
+            key: 'apatty',
+            title: ['АПАТТЫ', 'МЕКТЕП'],
+            color: '#ff5f6a',
+            icon: 'alert',
+            href: './emergency-schools.html',
+            label: 'Апатты мектептер',
+            years: [
+                [2024, 16],
+                [2025, 8],
+                [2026, 5]
+            ]
+        }, {
+            key: 'shifts',
+            title: ['3 АУЫСЫМДЫ', 'МЕКТЕПТЕР'],
+            color: '#f6b73c',
+            icon: 'clock',
+            href: './shifts.html',
+            label: '3 ауысымды мектептер',
+            years: [
+                [2024, 13],
+                [2025, 8],
+                [2026, 5]
+            ]
+        }];
+
+        var KPI_ICONS = {
+            school: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/><path d="M12 4V2"/><path d="M7 12h2M15 12h2"/></svg>',
+            alert: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v5"/><path d="M12 17.8v.2"/></svg>',
+            clock: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+        };
+    </script>
+
+    <!-- Бургер-меню -->
+    <script>
+        (function() {
+            var burger = document.getElementById('burger');
+            var nav = document.getElementById('nav');
+
+            function close() {
+                burger.classList.remove('open');
+                nav.classList.remove('open');
+                burger.setAttribute('aria-expanded', 'false');
+            }
+            burger.addEventListener('click', function() {
+                var open = burger.classList.toggle('open');
+                nav.classList.toggle('open', open);
+                burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            nav.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') close();
+            });
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 900) close();
+            });
+        })();
+    </script>
+
+    <!-- Блок 1: столбчатые графики -->
+    <script>
+        (function() {
+            var MAX = KPI_MAX,
+                DATA = KPI_DATA,
+                ICONS = KPI_ICONS;
+
+            var grid = document.getElementById('kpiGrid');
+
+            function card(d) {
+                var el = document.createElement('article');
+                el.className = 'card';
+                el.style.setProperty('--c', d.color);
+
+                var bars = d.years.map(function(y) {
+                    var pct = (y[1] / MAX * 100).toFixed(2);
+                    return '<a class="bar" href="' + d.href + '#year-' + y[0] + '" title="' + y[0] + ' жыл — ' + y[1] + ' ' + d.label + '" aria-label="' + y[0] + ' жыл: ' + y[1] + ' ' + d.label + '">' +
+                        '<span class="bar__fill" style="--h:' + pct + '%">' + y[1] + '</span></a>';
+                }).join('');
+                var years = d.years.map(function(y) {
+                    return '<a href="' + d.href + '#year-' + y[0] + '">' + y[0] + '</a>';
+                }).join('');
+
+                el.innerHTML =
+                    '<a class="card__head" href="' + d.href + '">' +
+                    '<span class="card__icon">' + ICONS[d.icon] + '</span>' +
+                    '<h2 class="card__name">' + d.title[0] + '<br>' + d.title[1] + '</h2></a>' +
+                    '<div class="card__body"><div class="chart">' +
+                    '<div class="chart__plot">' +
+                    '<div class="chart__grid"><i style="bottom:0"></i><i style="bottom:33.333%"></i><i style="bottom:66.666%"></i><i style="bottom:100%"></i></div>' +
+                    '<div class="chart__bars">' + bars + '</div>' +
+                    '<svg class="chart__trend" aria-hidden="true"><path d=""/></svg>' +
+                    '</div>' +
+                    '<div class="chart__years">' + years + '</div>' +
+                    '</div></div>';
+                return el;
+            }
+
+            // плавная пунктирная линия тренда над столбцами
+            function drawTrend(chart) {
+                var plot = chart.querySelector('.chart__plot');
+                var pr = plot.getBoundingClientRect();
+                var pts = [].map.call(chart.querySelectorAll('.bar'), function(b) {
+                    var pct = parseFloat(b.querySelector('.bar__fill').style.getPropertyValue('--h')) / 100;
+                    var r = b.getBoundingClientRect();
+                    return [r.left - pr.left + r.width / 2, pr.height * (1 - pct) - 34];
+                });
+                if (pts.length < 2) return;
+                // Catmull-Rom → Безье
+                var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+                for (var i = 0; i < pts.length - 1; i++) {
+                    var p0 = pts[i - 1] || pts[i],
+                        p1 = pts[i],
+                        p2 = pts[i + 1],
+                        p3 = pts[i + 2] || p2;
+                    var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+                    var c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+                    d += ' C' + c1[0] + ' ' + c1[1] + ',' + c2[0] + ' ' + c2[1] + ',' + p2[0] + ' ' + p2[1];
+                }
+                chart.querySelector('.chart__trend path').setAttribute('d', d);
+            }
+
+            DATA.forEach(function(d) {
+                grid.appendChild(card(d));
+            });
+
+            var charts = [].slice.call(document.querySelectorAll('.chart'));
+            charts.forEach(drawTrend);
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    charts.forEach(function(c) {
+                        c.classList.add('is-ready');
+                    });
+                });
+            });
+            window.addEventListener('resize', function() {
+                charts.forEach(drawTrend);
+            });
+        })();
+    </script>
+    <!-- ===== Помощник ===== -->
+    <button type="button" class="bot-fab" id="botFab" aria-label="Көмекші" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><circle cx="8.5" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="15.5" cy="12" r=".6" fill="currentColor"/></svg>
+    </button>
+    <div class="bot-win" id="botWin" role="dialog" aria-label="Көмекші">
+        <div class="bot-head">
+            <span>Көмекші<small id="botSub">Сайт бойынша көмекші</small></span>
+            <span class="bot-tools">
+                <button type="button" class="bot-lang" id="botLang" aria-label="Тіл / Язык">ҚАЗ</button>
+                <button type="button" class="bot-close" id="botClose" aria-label="Жабу">&times;</button>
+            </span>
+        </div>
+        <div class="bot-msgs" id="botMsgs"></div>
+        <div class="bot-chips" id="botChips"></div>
+        <form class="bot-form" id="botForm" autocomplete="off">
+            <input type="text" id="botInput" placeholder="Сұрағыңызды жазыңыз…" maxlength="200">
+            <button type="submit" aria-label="Жіберу">&#10148;</button>
+        </form>
+    </div>
+
+    <script>
+        (function() {
+            var fab = document.getElementById('botFab'),
+                win = document.getElementById('botWin'),
+                msgs = document.getElementById('botMsgs'),
+                chips = document.getElementById('botChips'),
+                form = document.getElementById('botForm'),
+                input = document.getElementById('botInput'),
+                langBtn = document.getElementById('botLang'),
+                sub = document.getElementById('botSub');
+            if (!fab) return;
+
+            var lang = 'kk';
+            var T = function(l, kk, ru) {
+                return l === 'ru' ? ru : kk;
+            };
+            // данные графиков берутся из KPI_DATA в начале страницы
+            var D = function() {
+                return window.KPI_DATA || (typeof KPI_DATA !== 'undefined' ? KPI_DATA : []);
+            };
+            var fold = function(t) {
+                return String(t || '').toLowerCase().replace(/ё/g, 'е').replace(/ә/g, 'а').replace(/ғ/g, 'г')
+                    .replace(/қ/g, 'к').replace(/ң/g, 'н').replace(/ө/g, 'о').replace(/[ұү]/g, 'у')
+                    .replace(/һ/g, 'х').replace(/[іы]/g, 'и');
+            };
+
+            var NAMES = {
+                'new': ['жаңа салынған мектептер', 'новые школы'],
+                'apatty': ['апатты мектептер', 'аварийные школы'],
+                'shifts': ['3 ауысымды мектептер', 'трёхсменные школы']
+            };
+            var KEYS = {
+                'new': ['жаңа', 'новы', 'салын', 'построен', 'строител', 'строен'],
+                'apatty': ['апат', 'аварий'],
+                'shifts': ['ауысым', 'смен', '3 ау']
+            };
+            var nm = function(d, l) {
+                var n = NAMES[d.key];
+                return n ? T(l, n[0], n[1]) : d.label;
+            };
+            var val = function(d, y) {
+                var r = d.years.filter(function(a) {
+                    return a[0] === y;
+                })[0];
+                return r ? r[1] : null;
+            };
+            var sum = function(d) {
+                return d.years.reduce(function(s, a) {
+                    return s + a[1];
+                }, 0);
+            };
+            var allYears = function() {
+                var m = {};
+                D().forEach(function(d) {
+                    d.years.forEach(function(a) {
+                        m[a[0]] = 1;
+                    });
+                });
+                return Object.keys(m).map(Number).sort();
+            };
+            var line = function(d) {
+                return d.years.map(function(a) {
+                    return a[0] + ' — ' + a[1];
+                }).join(', ');
+            };
+            var range = function(d) {
+                return d.years[0][0] + '–' + d.years[d.years.length - 1][0];
+            };
+
+            function catAnswer(d, y, l) {
+                if (y) {
+                    var v = val(d, y);
+                    if (v == null) return T(l, y + ' жылы «' + nm(d, l) + '» бойынша деректер жоқ (деректер ' + range(d) + ' жылдарға берілген).',
+                        'За ' + y + ' год данных по «' + nm(d, l) + '» нет (данные за ' + range(d) + ').');
+                    return T(l, y + ' жылы — ' + v + ' (' + nm(d, l) + ').', 'В ' + y + ' году — ' + v + ' (' + nm(d, l) + ').');
+                }
+                return nm(d, l).charAt(0).toUpperCase() + nm(d, l).slice(1) + ':\n' + line(d) + '\n' + T(l, 'Барлығы — ' + sum(d) + '.', 'Всего — ' + sum(d) + '.');
+            }
+
+            function yearAnswer(y, l) {
+                var parts = [];
+                D().forEach(function(d) {
+                    var v = val(d, y);
+                    if (v != null) parts.push('• ' + nm(d, l) + ' — ' + v);
+                });
+                if (!parts.length) return T(l, y + ' жылы бойынша деректер жоқ.', 'За ' + y + ' год данных нет.');
+                return T(l, y + ' жылы:', 'В ' + y + ' году:') + '\n' + parts.join('\n');
+            }
+
+            function summary(l) {
+                var rows = D().map(function(d) {
+                    return '• ' + nm(d, l) + ': ' + line(d) + T(l, ' (барлығы ' + sum(d) + ')', ' (всего ' + sum(d) + ')');
+                });
+                return T(l, 'Көрсеткіштер (жылдар бойынша):', 'Показатели по годам:') + '\n' + rows.join('\n');
+            }
+
+            function peak(cat, l) {
+                var list = cat ? [cat] : D();
+                return list.map(function(d) {
+                    var mx = d.years[0],
+                        mn = d.years[0];
+                    d.years.forEach(function(a) {
+                        if (a[1] > mx[1]) mx = a;
+                        if (a[1] < mn[1]) mn = a;
+                    });
+                    if (mx[1] === mn[1]) return '• ' + nm(d, l) + T(l, ': барлық жылдары бірдей — ', ': во все годы одинаково — ') + mx[1];
+                    return '• ' + nm(d, l) + T(l, ': ең көп — ' + mx[0] + ' жылы (' + mx[1] + '), ең аз — ' + mn[0] + ' жылы (' + mn[1] + ')',
+                        ': больше всего — ' + mx[0] + ' (' + mx[1] + '), меньше всего — ' + mn[0] + ' (' + mn[1] + ')');
+                }).join('\n');
+            }
+
+            function trend(cat, l) {
+                var list = cat ? [cat] : D();
+                return list.map(function(d) {
+                    var a = d.years[0],
+                        b = d.years[d.years.length - 1],
+                        diff = b[1] - a[1];
+                    var w = diff < 0 ? T(l, 'азайды', 'уменьшилось') : diff > 0 ? T(l, 'өсті', 'выросло') : T(l, 'өзгермеді', 'не изменилось');
+                    return '• ' + nm(d, l) + ': ' + a[0] + ' — ' + a[1] + ' → ' + b[0] + ' — ' + b[1] + ' (' + w + (diff ? ' ' + Math.abs(diff) : '') + ')';
+                }).join('\n');
+            }
+
+            var ITEMS = [{
+                    kk: 'Жалпы көрсеткіштер',
+                    ru: 'Общие показатели',
+                    k: ['барлыгы', 'всего', 'итого', 'жалпы', 'канша', 'сколько', 'салыстыр', 'сравни', 'обзор', 'умум', 'показател', 'корсеткиш'],
+                    run: summary
+                },
+                {
+                    kk: 'Қай жылы көп / аз болды?',
+                    ru: 'В каком году больше / меньше?',
+                    k: [],
+                    run: function(l) {
+                        return peak(null, l);
+                    }
+                },
+                {
+                    kk: 'Динамика (өзгеріс)',
+                    ru: 'Динамика (изменение)',
+                    k: [],
+                    run: function(l) {
+                        return trend(null, l);
+                    }
+                },
+                {
+                    kk: 'Графикті қалай оқимын?',
+                    ru: 'Как читать графики?',
+                    k: ['график', 'диаграмм', 'столб', 'баган', 'как чит', 'окылады', 'оқимын', 'пунктир', 'сызык'],
+                    run: function(l) {
+                        return T(l, 'Әр график — бір бағыттың жылдар бойынша мектеп саны. Бағанның ішіндегі сан — сол жылғы мектеп саны. Бағанды немесе жылды басыңыз — тиісті бет сол жылға ашылады.',
+                            'Каждый график — число школ одного направления по годам. Число внутри столбца — значение за этот год. Клик по столбцу или году открывает нужную страницу на этом годе.');
+                    }
+                },
+                {
+                    kk: 'Бұл бет не туралы?',
+                    ru: 'О чём эта страница?',
+                    k: ['не туралы', 'о чем', 'что это', 'что такое', 'талдау', 'анализ', 'проект'],
+                    run: function(l) {
+                        return T(l, 'Бұл бет — Батыс Қазақстан облысы бойынша мектеп көрсеткіштерінің динамикасы (2023–2026): жаңа салынған, апатты және 3 ауысымды мектептер.',
+                            'Эта страница — динамика показателей школ Западно-Казахстанской области (2023–2026): новые, аварийные и трёхсменные школы.');
+                    }
+                },
+                {
+                    kk: 'Басқа беттер',
+                    ru: 'Другие страницы',
+                    k: ['баска', 'бет', 'меню', 'страниц', 'ссылк', 'перейти'],
+                    run: function(l) {
+                        return T(l, 'Мәзірде: «38 жаңа мектеп», «Апатты мектептер», «Үш ауысымды». Графиктің тақырыбын басса да сол бетке өтесіз.',
+                            'В меню: «38 жаңа мектеп», «Апатты мектептер», «Үш ауысымды». Клик по заголовку графика тоже ведёт на нужную страницу.');
+                    }
+                },
+                {
+                    kk: 'Байланыс',
+                    ru: 'Контакты',
+                    k: ['байланис', 'контакт', 'телефон', 'почта', 'связ', 'адрес'],
+                    run: function(l) {
+                        return T(l, 'Байланыс деректері бұл бетте көрсетілмеген. Облыстық білім басқармасына хабарласыңыз.',
+                            'Контакты на странице не указаны — уточните в управлении образования области.');
+                    }
+                }
+            ];
+
+            var has = function(f, arr) {
+                return arr.some(function(w) {
+                    return f.indexOf(fold(w)) !== -1;
+                });
+            };
+
+            function answer(q, forced) {
+                var l = /[әғқңөұүһі]/i.test(q) ? 'kk' : (/[эщъёьюя]|школ|сколько|где\b|как\b|что\b|год|покаж|есть|какие|динамик|график|сравн|больше|меньше|аварийн|смен|нов/i.test(q) ? 'ru' : (forced || lang));
+                var f = fold(q);
+                var ym = /(20[2-3]\d)/.exec(q),
+                    year = ym ? +ym[1] : null;
+                var cat = null;
+                D().forEach(function(d) {
+                    if (!cat && has(f, KEYS[d.key] || [])) cat = d;
+                });
+                if (has(f, ['динамик', 'тенденц', 'изменени', 'рост', 'снижен', 'азай', 'өзгер', 'озгер', 'өсу'])) return trend(cat, l);
+                if (has(f, ['коп', 'больше всего', 'меньше всего', 'наибольш', 'наименьш', 'максим', 'минимум', 'пик', 'кай жили', 'какой год', 'каком году', 'аз болды'])) return peak(cat, l);
+                if (cat) return catAnswer(cat, year, l);
+                if (year) return yearAnswer(year, l);
+                var best = null,
+                    bs = 0;
+                ITEMS.forEach(function(it) {
+                    var s = 0;
+                    it.k.forEach(function(w) {
+                        if (f.indexOf(fold(w)) !== -1) s += w.length;
+                    });
+                    if (s > bs) {
+                        bs = s;
+                        best = it;
+                    }
+                });
+                if (best) return best.run(l);
+                return T(l, 'Кешіріңіз, жауап таппадым. Жылды немесе бағытты жазып көріңіз (мысалы: «2025», «апатты мектептер», «динамика»).',
+                    'Не нашёл ответ. Напишите год или направление (например: «2025», «аварийные школы», «динамика»).');
+            }
+
+            function add(text, me) {
+                var d = document.createElement('div');
+                d.className = 'bot-m ' + (me ? 'bot-m--me' : 'bot-m--bot');
+                d.textContent = text;
+                msgs.appendChild(d);
+                msgs.scrollTop = msgs.scrollHeight;
+            }
+
+            function reply(text) {
+                setTimeout(function() {
+                    add(text, false);
+                }, 300);
+            }
+
+            function renderChips() {
+                chips.innerHTML = '';
+                var list = ITEMS.map(function(it) {
+                    return {
+                        label: T(lang, it.kk, it.ru),
+                        run: function() {
+                            return it.run(lang);
+                        }
+                    };
+                });
+                D().forEach(function(d) {
+                    list.push({
+                        label: nm(d, lang).charAt(0).toUpperCase() + nm(d, lang).slice(1),
+                        run: function() {
+                            return catAnswer(d, null, lang);
+                        }
+                    });
+                });
+                allYears().forEach(function(y) {
+                    list.push({
+                        label: T(lang, y + ' жыл', y + ' год'),
+                        run: function() {
+                            return yearAnswer(y, lang);
+                        }
+                    });
+                });
+                list.forEach(function(c) {
+                    var b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'bot-chip';
+                    b.textContent = c.label;
+                    b.addEventListener('click', function() {
+                        add(c.label, true);
+                        reply(c.run());
+                    });
+                    chips.appendChild(b);
+                });
+            }
+
+            function applyLang() {
+                langBtn.textContent = lang === 'kk' ? 'ҚАЗ' : 'РУС';
+                sub.textContent = T(lang, 'Сайт бойынша көмекші', 'Помощник по сайту');
+                input.placeholder = T(lang, 'Сұрағыңызды жазыңыз…', 'Напишите вопрос…');
+                renderChips();
+            }
+            langBtn.addEventListener('click', function() {
+                lang = lang === 'kk' ? 'ru' : 'kk';
+                applyLang();
+            });
+
+            var greeted = false;
+
+            function toggle(open) {
+                var on = open != null ? open : !win.classList.contains('is-open');
+                win.classList.toggle('is-open', on);
+                fab.setAttribute('aria-expanded', on);
+                if (on && !greeted) {
+                    greeted = true;
+                    add(T(lang, 'Сәлеметсіз бе! Мен талдау беті бойынша көмекшімін. Сұрақты таңдаңыз немесе жылды, бағытты жазыңыз (мысалы: «2025», «апатты мектептер», «динамика»). Орысша да жаза аласыз (ҚАЗ/РУС батырмасы).',
+                        'Здравствуйте! Я помощник по странице анализа. Выберите вопрос или напишите год или направление (например: «2025», «аварийные школы», «динамика»). Можно писать и по-казахски (кнопка ҚАЗ/РУС).'), false);
+                }
+                if (on) setTimeout(function() {
+                    input.focus();
+                }, 250);
+            }
+            fab.addEventListener('click', function() {
+                toggle();
+            });
+            document.getElementById('botClose').addEventListener('click', function() {
+                toggle(false);
+            });
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var q = input.value.trim();
+                if (!q) return;
+                input.value = '';
+                add(q, true);
+                reply(answer(q));
+            });
+            applyLang();
+        })();
+    </script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
